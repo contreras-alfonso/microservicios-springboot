@@ -1,0 +1,40 @@
+services:
+  mysql8:
+    container_name: mysql8
+    image: mysql:8
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: alfonso
+      MYSQL_DATABASE: msvc_usuarios
+    volumes:
+      - data-mysql:/var/lib/mysql
+    restart: always
+    networks:
+      - spring
+
+  mcsv-usuarios:
+    container_name: mcsv-usuarios
+    image: alfonso56/usuarios:latest
+    ports:
+      - "8001:8001"
+    environment:
+      PORT: 8001
+      DB_HOST: mysql8:3306
+      DB_NAME: msvc_usuarios
+      DB_USERNAME: root
+      DB_PASSWORD: alfonso
+      CURSOS_URL: ec2-18-191-191-132.us-east-2.compute.amazonaws.com:8002
+    restart: always
+    networks:
+      - spring
+    depends_on:
+      - mysql8
+
+volumes:
+  data-mysql:
+    name: data-mysql
+
+networks:
+  spring:
+    name: spring

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcsv-cursos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcsv-cursos
+  template:
+    metadata:
+      labels:
+        app: mcsv-cursos
+    spec:
+      containers:
+        - image: alfonso56/cursos:latest
+          name: cursos
+          ports:
+            - containerPort: 8002
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: mcsv-cursos
+                  key: port
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: mcsv-cursos
+                  key: db_host
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mcsv-cursos
+                  key: db_name
+
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mcsv-cursos
+                  key: db_username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mcsv-cursos
+                  key: db_password
+
+            - name: USUARIOS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: mcsv-cursos
+                  key: usuarios_url
