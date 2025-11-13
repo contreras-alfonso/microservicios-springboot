@@ -6,14 +6,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@FeignClient(name = "mcsv-usuarios", url = "${msvc.usuarios.url}/api/usuarios")
+@FeignClient(name = "mcsv-usuarios")
 public interface UsuarioClientRest {
-    @GetMapping("/{id}")
+    @GetMapping("/api/usuarios/{id}")
     Usuario obtenerPorId(@PathVariable Long id);
 
-    @PostMapping
+    @PostMapping("/api/usuarios")
     Usuario crear(@RequestBody Usuario usuario);
 
-    @GetMapping
+    @GetMapping("/api/usuarios")
     List<Usuario> obtenerAlumnosPorCurso(@RequestParam(required = false) List<Long> ids);
 }

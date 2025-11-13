@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "mcsv-cursos", url = "${mcsv-cursos.url}/api/cursos")
+@FeignClient(name = "mcsv-cursos")
 public interface CursoClientRest {
-    @DeleteMapping("/eliminar-cursos-ids/{id}")
+    @DeleteMapping("/api/cursos/eliminar-cursos-ids/{id}")
     void eliminarCursoUsuarioPorId(@PathVariable Long id) ;
 }

@@ -9,6 +9,24 @@ data:
 #  db_username: "root"
 #  db_password: "alfonso"
   cursos_url: "mcsv-cursos:8002"
+  mcsv-usuarios.yml: |-
+    config:
+      texto: Configuration ambiente por defecto
+    ---
+    spring:
+      config:
+        activate:
+          on-profile: dev
+    config:
+      texto: Configurando ambiente de desarrollo
+    ---
+    spring:
+      config:
+        activate:
+          on-profile: prod
+    config:
+      texto: Configurando ambiente de produccion
+
 ---
 apiVersion: v1
 kind: ConfigMap
